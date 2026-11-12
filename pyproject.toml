@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-nomac"
+version = "0.1.0"
+description = "A macOS sandbox for LangChain Deep Agents: a cloud Mac with Xcode from NoMac, billed per minute."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11,<4.0"
+dependencies = ["deepagents>=0.7.35,<0.8.0", "nomac>=1.0.0,<2.0.0"]
+keywords = ["langchain", "deepagents", "sandbox", "nomac", "macos", "mac", "xcode", "ios", "agents"]
+classifiers = [
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://nomac.app/platform"
+Documentation = "https://nomac.app/docs/sdks"
+
+[dependency-groups]
+test = ["pytest>=9.0.3,<10.0.0", "pytest-asyncio>=1.3.0", "langchain-tests>=1.1.9"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/langchain_nomac"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/langchain_nomac", "tests", "README.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = [
+  # langchain-tests' own class-scoped sandbox fixtures are instance methods, as its documented example is.
+  "ignore:Class-scoped fixtures defined as instance methods are deprecated",
+]
